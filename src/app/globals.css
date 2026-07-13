@@ -1,0 +1,343 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== CODEVS Design System ===== */
+:root {
+  /* Core palette */
+  --codevs-dark: #0a0a0f;
+  --codevs-dark-secondary: #12121a;
+  --codevs-dark-tertiary: #1a1a2e;
+  --codevs-dark-card: #16161f;
+  --codevs-dark-border: #2a2a3e;
+
+  /* Accent colors */
+  --codevs-cyan: #00e5ff;
+  --codevs-blue: #0080ff;
+  --codevs-glow: #0ff;
+  --codevs-cyan-muted: #00b4d8;
+  --codevs-purple: #7c3aed;
+  --codevs-green: #10b981;
+  --codevs-amber: #f59e0b;
+  --codevs-red: #ef4444;
+
+  /* Typography */
+  --codevs-text-primary: #f0f0f5;
+  --codevs-text-secondary: #a0a0b8;
+  --codevs-text-muted: #6b6b80;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(22, 22, 31, 0.6);
+  --glass-border: rgba(0, 229, 255, 0.12);
+  --glass-blur: 16px;
+
+  /* Shadows */
+  --shadow-glow: 0 0 20px rgba(0, 229, 255, 0.15);
+  --shadow-glow-strong: 0 0 40px rgba(0, 229, 255, 0.25);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+
+  /* Radii */
+  --radius: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  /* shadcn overrides */
+  --background: var(--codevs-dark);
+  --foreground: var(--codevs-text-primary);
+  --card: var(--codevs-dark-card);
+  --card-foreground: var(--codevs-text-primary);
+  --popover: var(--codevs-dark-secondary);
+  --popover-foreground: var(--codevs-text-primary);
+  --primary: var(--codevs-cyan);
+  --primary-foreground: var(--codevs-dark);
+  --secondary: var(--codevs-dark-tertiary);
+  --secondary-foreground: var(--codevs-text-primary);
+  --muted: var(--codevs-dark-tertiary);
+  --muted-foreground: var(--codevs-text-muted);
+  --accent: var(--codevs-dark-tertiary);
+  --accent-foreground: var(--codevs-text-primary);
+  --destructive: var(--codevs-red);
+  --destructive-foreground: #ffffff;
+  --border: var(--codevs-dark-border);
+  --input: var(--codevs-dark-border);
+  --ring: var(--codevs-cyan);
+  --chart-1: var(--codevs-cyan);
+  --chart-2: var(--codevs-blue);
+  --chart-3: var(--codevs-purple);
+  --chart-4: var(--codevs-green);
+  --chart-5: var(--codevs-amber);
+  --sidebar-background: var(--codevs-dark-secondary);
+  --sidebar-foreground: var(--codevs-text-primary);
+  --sidebar-primary: var(--codevs-cyan);
+  --sidebar-primary-foreground: var(--codevs-dark);
+  --sidebar-accent: var(--codevs-dark-tertiary);
+  --sidebar-accent-foreground: var(--codevs-text-primary);
+  --sidebar-border: var(--codevs-dark-border);
+  --sidebar-ring: var(--codevs-cyan);
+}
+
+/* ===== Base Styles ===== */
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--codevs-dark);
+  color: var(--codevs-text-primary);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ===== Glassmorphism Utility Classes ===== */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+}
+
+.glass-strong {
+  background: rgba(22, 22, 31, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(0, 229, 255, 0.18);
+}
+
+.glass-card {
+  background: rgba(22, 22, 31, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 229, 255, 0.08);
+  border-radius: var(--radius-lg);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 229, 255, 0.2);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-2px);
+}
+
+/* ===== Glow Effects ===== */
+.glow-text {
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.5),
+               0 0 30px rgba(0, 229, 255, 0.2);
+}
+
+.glow-border {
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.15),
+              inset 0 0 15px rgba(0, 229, 255, 0.05);
+}
+
+.glow-button {
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.3),
+              0 0 60px rgba(0, 229, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.glow-button:hover {
+  box-shadow: 0 0 30px rgba(0, 229, 255, 0.5),
+              0 0 80px rgba(0, 229, 255, 0.2);
+}
+
+/* ===== Gradient Utilities ===== */
+.gradient-text {
+  background: linear-gradient(135deg, var(--codevs-cyan), var(--codevs-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-alt {
+  background: linear-gradient(135deg, var(--codevs-cyan), var(--codevs-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, var(--codevs-dark) 0%, var(--codevs-dark-secondary) 50%, var(--codevs-dark-tertiary) 100%);
+}
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--codevs-cyan), var(--codevs-blue), var(--codevs-purple));
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+
+/* ===== Background Patterns ===== */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.bg-dots {
+  background-image: radial-gradient(rgba(0, 229, 255, 0.08) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+.bg-radial-glow {
+  background: radial-gradient(ellipse at center, rgba(0, 229, 255, 0.06) 0%, transparent 70%);
+}
+
+/* ===== Animations ===== */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.6s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.6s ease-out forwards;
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-reverse 40s linear infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.05), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--codevs-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--codevs-dark-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--codevs-cyan-muted);
+}
+
+/* ===== Section Spacing ===== */
+.section-padding {
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+  }
+}
+
+/* ===== Container ===== */
+.container-custom {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .container-custom {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
